@@ -3,507 +3,779 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pop Agency</title>
-<meta name="description" content="Pop Agency, Bruxelles : publicités Facebook et Instagram pour les artisans et entreprises du bâtiment. Essai gratuit de 14 jours.">
+<title>Pop Agency Bruxelles</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0708">
+<meta name="description" content="Pop Agency, Bruxelles. Publicités Facebook et Instagram pour artisans et entreprises du bâtiment. Essai de 14 jours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: one column, logo navy, a single "quote request" card as the hero image, then plain sections a tradesperson can scan on a phone */
+/* Layout: dark stage, 3D neon hero, sticky services panel, tilting cards, network finale */
 :root{
-  --bg:#ffffff; --surface:#f3f6fc; --ink:#1c2a4a; --muted:#5b6782; --line:#dfe5f1;
-  --blue:#2f6bff; --blue-soft:#9fb8ff; --navy:#1c2a4a; --on-blue:#ffffff; --ok:#1f9d63;
-  --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --wrap:1080px;
+  --bg:#0a0708; --bg2:#110b0d; --card:#150d10; --line:rgba(255,60,70,.22); --line2:rgba(255,255,255,.08);
+  --ink:#f5f2f3; --muted:#a39a9d; --dim:#6f6669;
+  --red:#ff2e3e; --red2:#ff6b4a; --pink:#ffc9cd;
+  --wa:#1f9d57; --waBubble:#123526;
+  --radius:10px; --max:1180px;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1527; --surface:#16203a; --ink:#e8edf8; --muted:#9aa6c2; --line:#26324f;
-  --blue:#5b8cff; --blue-soft:#3c5bab; --navy:#e8edf8; --on-blue:#ffffff; --ok:#3cc487; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e1527; --surface:#16203a; --ink:#e8edf8; --muted:#9aa6c2; --line:#26324f;
-  --blue:#5b8cff; --blue-soft:#3c5bab; --navy:#e8edf8; --on-blue:#ffffff; --ok:#3cc487; color-scheme:dark}
-
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:800}
-h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800}
-h3{font-size:1.1rem;font-weight:700}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance}
 
-/* header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand b{font:800 1.15rem/1 var(--display);letter-spacing:.02em}
-.brand span{font:600 .62rem/1 var(--body);letter-spacing:.32em;color:var(--muted);display:block;margin-top:3px}
-.langs{display:flex;gap:2px;background:var(--surface);border-radius:999px;padding:3px}
-.langs button{border:0;background:none;color:var(--muted);font:600 .8rem/1 var(--body);padding:7px 9px;border-radius:999px;cursor:pointer}
-.langs button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(20,30,60,.15)}
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem/1 var(--body);text-decoration:none;padding:14px 20px;border-radius:12px;border:2px solid transparent;cursor:pointer}
-.btn-main{background:var(--blue);color:var(--on-blue)}
-.btn-main:hover{filter:brightness(1.08)}
-.btn-ghost{border-color:var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--blue)}
-.bar .btn{padding:10px 14px;font-size:.9rem}
-@media (max-width:640px){.bar .btn{display:none}}
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid,header.open{background:rgba(10,7,8,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line2)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:15px;text-transform:uppercase}
+.logo svg{width:28px;height:28px;flex:none}
+.logo small{font-weight:500;color:var(--muted);letter-spacing:.06em}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a{position:relative;padding:6px 0;transition:color .2s}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--red);border-radius:2px}
+.navr{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden;font-size:12px;font-weight:600}
+.lang button{background:none;border:0;color:var(--dim);padding:7px 9px;cursor:pointer;font:inherit}
+.lang button.on{background:rgba(255,46,62,.16);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:600;font-size:14px;min-height:42px;padding:0 20px;border-radius:6px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{background:#ff4352;transform:translateY(-1px);box-shadow:0 8px 30px rgba(255,46,62,.35)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--red);box-shadow:none}
+.burger{display:none;background:none;border:1px solid var(--line2);color:var(--ink);border-radius:6px;width:42px;height:42px;cursor:pointer;font-size:18px}
 
-/* hero */
-.hero{padding-block:56px 64px}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero .copy{display:grid;gap:20px;min-width:0}
-.hero .lead{font-size:1.15rem;color:var(--muted);max-width:34em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.trial-note{font-size:.92rem;color:var(--muted)}
-.trial-note strong{color:var(--ink)}
-@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero{padding-block:36px 48px}}
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+#hero3d{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;pointer-events:none}
+.hero-txt{max-width:580px;pointer-events:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);font-weight:600;margin-bottom:22px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--red)}
+h1{font-size:clamp(40px,6vw,72px);font-weight:500;letter-spacing:-.035em;line-height:1.03}
+h1 em{display:block;font-style:normal;background:linear-gradient(90deg,var(--red),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;margin:24px 0 32px;max-width:500px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.trial-note{margin-top:22px;font-size:14px;color:var(--muted);max-width:480px;padding-left:14px;border-left:2px solid var(--red)}
+.trial-note strong{color:var(--ink);font-weight:600}
+.scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;font-size:11px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--red),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* the quote-request card */
-.lead-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;max-width:380px;justify-self:center;width:100%}
-.lc-top{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
-.lc-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
-.lc-tag{margin-left:auto;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 8px}
-.lc-title{font:700 1.15rem/1.3 var(--display)}
-.lc-rows{display:grid;gap:8px;margin:0}
-.lc-rows div{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;border-top:1px dashed var(--line);padding-top:8px}
-.lc-rows dt{color:var(--muted)}
-.lc-rows dd{margin:0;font-weight:600;text-align:right}
-.lc-call{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:12px;font-size:.9rem}
-.lc-call svg{flex:none}
-.bars{display:flex;align-items:flex-end;gap:4px}
-.bars i{display:block;width:7px;border-radius:2px}
+section{padding:110px 0;position:relative}
+.sec-head{max-width:660px;margin-bottom:56px}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.08}
+.sec-head p{color:var(--muted);margin-top:16px;font-size:17px}
 
-/* sections */
-section{padding-block:64px}
-section.alt{background:var(--surface)}
-.head{display:grid;gap:10px;margin-bottom:36px;max-width:44em}
-.head p{color:var(--muted);font-size:1.05rem}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.feat{display:grid;gap:10px;align-content:start}
-.feat .ico{width:44px;height:44px;border-radius:12px;background:var(--surface);display:grid;place-items:center;color:var(--blue)}
-section.alt .feat .ico{background:var(--bg)}
-#what .feat .ico{background:var(--surface)}
-.feat p{color:var(--muted)}
-@media (max-width:820px){.grid3{grid-template-columns:1fr}}
+/* SERVICES */
+.svc{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}
+.svc-list{list-style:none;min-width:0}
+.svc-item{display:grid;grid-template-columns:44px 1fr 20px;gap:8px 12px;padding:26px 0;border-top:1px solid var(--line2);cursor:pointer;transition:opacity .3s}
+.svc-item:last-child{border-bottom:1px solid var(--line2)}
+.svc-list:hover .svc-item:not(.on){opacity:.55}
+.svc-item .n{font-size:12px;color:var(--dim);padding-top:8px;font-variant-numeric:tabular-nums}
+.svc-item.on .n{color:var(--red)}
+.svc-item h3{font-size:22px;font-weight:500;letter-spacing:-.01em}
+.svc-item p{grid-column:2;color:var(--muted);font-size:15px;max-width:420px}
+.svc-item .arr{color:var(--dim);padding-top:6px;transition:transform .3s,color .3s}
+.svc-item.on .arr{color:var(--red);transform:translateX(4px)}
+.svc-item .more{grid-column:2;display:none}
+.svc-item .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.svc-item .chips span{font-size:12px;border:1px solid var(--line);color:var(--pink);padding:3px 9px;border-radius:20px}
+.stage{position:sticky;top:100px;min-width:0}
+.panel{position:relative;aspect-ratio:1.18;max-width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#1c0d11,#0b0708 70%);transform-style:preserve-3d;transition:transform .2s ease-out;box-shadow:0 30px 80px -30px rgba(255,46,62,.25)}
+.panel canvas{position:absolute;inset:0;width:100%;height:100%}
+.flow{position:absolute;inset:0;pointer-events:none}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.flow path{fill:none;stroke:url(#gl);stroke-width:1.6;stroke-dasharray:6 6;animation:dash 1.4s linear infinite;filter:drop-shadow(0 0 4px rgba(255,46,62,.9))}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;background:rgba(20,10,13,.88);border:1px solid rgba(255,80,90,.55);color:#ffe5e7;font-size:13px;font-weight:500;padding:8px 13px;border-radius:8px;box-shadow:0 0 22px rgba(255,46,62,.28),inset 0 0 12px rgba(255,46,62,.08);transition:opacity .45s,transform .45s;white-space:nowrap}
+.node b{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.flow.swap .node{opacity:0;transform:translate(-50%,-30%)}
+.cap{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px;color:var(--dim)}
+.cap b{color:var(--red);font-weight:600}
+.cap .t{color:var(--muted)}
+.incl{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.incl div{border:1px solid var(--line2);border-radius:var(--radius);padding:14px;font-size:13px;color:var(--muted);background:var(--bg2)}
+.incl div::before{content:"";display:block;width:16px;height:2px;background:var(--red);margin-bottom:10px}
 
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
-.steps li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start;counter-increment:s}
-.steps li::before{content:counter(s);font:800 1.6rem/1 var(--display);color:var(--blue)}
-.steps .when{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.steps p{color:var(--muted);font-size:.95rem}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-.money{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:.95rem}
-.money span{display:flex;gap:8px;align-items:center}
-.money b{font-family:var(--display)}
+/* CALLOUT */
+.callout{display:flex;align-items:center;justify-content:space-between;gap:30px;border:1px solid var(--line);border-radius:14px;padding:34px 38px;background:linear-gradient(110deg,rgba(255,46,62,.10),transparent 60%),var(--bg2)}
+.callout h3{font-size:26px;font-weight:500;letter-spacing:-.02em}
+.callout p{color:var(--muted);margin-top:6px;max-width:620px}
 
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips li{list-style:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:500}
-.chips{padding:0;margin:0}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-@media (max-width:820px){.split{grid-template-columns:1fr}}
-.langlist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.langlist li{display:flex;gap:12px;align-items:baseline}
-.langlist code{font:700 .85rem/1 var(--display);background:var(--surface);border-radius:6px;padding:5px 7px;min-width:36px;text-align:center}
-
-.faq{display:grid;gap:12px;max-width:760px}
-.faq details{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
-.faq summary{font-weight:600;cursor:pointer}
-.faq details p{color:var(--muted);margin-top:10px}
-
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
-@media (max-width:640px){.contact{grid-template-columns:1fr}}
-.cbox{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:6px;min-width:0}
-.cbox .k{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.cbox .v{font:700 1.2rem/1.3 var(--display);word-break:break-word;user-select:all}
-.cbox a.btn{justify-self:start;margin-top:8px}
-
-/* example project (fictional) */
-.demo-flag{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:2px dashed var(--blue);border-radius:14px;padding:14px 16px;margin-bottom:28px;max-width:760px}
-.demo-flag b{font-family:var(--display)}
-.demo-flag p{color:var(--muted);font-size:.95rem}
-.demo-flag .tag{flex:none;background:var(--blue);color:var(--on-blue);font:700 .72rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 10px;margin-top:2px}
-@media (max-width:520px){.demo-flag{flex-direction:column;gap:10px}}
-.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
-@media (max-width:900px){.demo{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
-.step-k{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:700 .95rem/1.2 var(--display)}
-.step-k i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;font-size:.85rem}
-.step-k small{display:block;font:400 .85rem/1.35 var(--body);color:var(--muted);margin-top:2px}
-.mock{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,30,60,.45)}
-.fb-top{display:flex;gap:10px;align-items:center;padding:12px 14px}
-.fb-av{width:38px;height:38px;border-radius:50%;background:#e07a2f;color:#fff;display:grid;place-items:center;font:800 .9rem/1 var(--display);flex:none}
-.fb-top b{display:block;font-size:.92rem}
-.fb-top span{font-size:.78rem;color:var(--muted)}
-.fb-txt{padding:0 14px 12px;font-size:.9rem;line-height:1.5}
-.fb-photo{position:relative}
+/* EXAMPLE */
+.ex-flag{display:flex;gap:14px;align-items:flex-start;border:1px dashed rgba(255,46,62,.55);background:rgba(255,46,62,.06);border-radius:12px;padding:16px 18px;margin-bottom:34px;color:var(--muted);font-size:14.5px}
+.ex-flag b{color:var(--ink)}
+.tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 9px;border-radius:5px}
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
+.ex-col{min-width:0;display:grid;gap:14px;align-content:start}
+.ex-k{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.ex-k i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:12px}
+.ex-k small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.mock{border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,#170e11,#0e0809);padding:16px;transition:transform .25s ease-out,border-color .3s;transform-style:preserve-3d}
+.mock:hover{border-color:var(--line)}
+.fb-top{display:flex;gap:10px;align-items:center;font-size:13px}
+.fb-top b{display:block;font-size:14px}
+.fb-top span{color:var(--dim)}
+.fb-av{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
+.fb-txt{font-size:13.5px;margin:12px 0;color:#e6dfe1}
+.fb-photo{position:relative;border-radius:8px;overflow:hidden}
 .fb-photo img{display:block;width:100%;height:auto}
-.fb-photo span{position:absolute;top:10px;font:700 .7rem/1 var(--body);letter-spacing:.06em;color:#fff;border-radius:999px;padding:6px 10px}
-.fb-photo .pb{left:10px;background:rgba(28,42,74,.85)}
-.fb-photo .pa{left:calc(50% + 10px);background:#2f6bff}
-.fb-photo small{position:absolute;right:8px;bottom:8px;font-size:.66rem;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:3px 6px}
-.fb-cta{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;background:var(--surface)}
-.fb-cta div{min-width:0}
-.fb-cta small{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.fb-cta b{font-size:.9rem}
-.fb-cta span{flex:none;background:var(--line);color:var(--ink);font:600 .82rem/1 var(--body);padding:9px 12px;border-radius:8px}
-.form{padding:16px;display:grid;gap:12px}
-.form h4{margin:0;font:700 1rem/1.3 var(--display)}
-.form .q{display:grid;gap:6px;font-size:.85rem}
-.form .q>span{color:var(--muted)}
+.fb-photo .pb,.fb-photo .pa{position:absolute;top:8px;font-size:10px;font-weight:700;letter-spacing:.1em;background:rgba(10,7,8,.75);padding:3px 7px;border-radius:4px}
+.fb-photo .pb{left:8px}.fb-photo .pa{right:8px;background:var(--red)}
+.fb-photo small{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;padding:5px 8px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#ddd}
+.fb-cta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.fb-cta small{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.fb-cta span{flex:none;border:1px solid var(--line);color:var(--pink);padding:7px 10px;border-radius:6px;font-weight:600;font-size:12.5px}
+.form h4{font-size:16px;font-weight:600;margin-bottom:12px}
+.q{display:grid;gap:6px;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
-.opts em{font-style:normal;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:.8rem}
-.opts em.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--ink);font-weight:600}
-.field{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;color:var(--muted)}
-.form .send{background:#1877f2;color:#fff;text-align:center;border-radius:8px;padding:10px;font-weight:600;font-size:.9rem}
-.wa{background:#e9e2d7;padding:14px;display:grid;gap:10px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wa{background:#0b141a}}
-:root[data-theme="dark"] .wa{background:#0b141a}
-.wa-head{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#54656f}
-.bubble{background:#fff;color:#111b21;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:.85rem;line-height:1.5;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
-.bubble .t{display:block;text-align:right;font-size:.7rem;color:#667781;margin-top:4px}
-.report{padding:14px 16px;display:grid;gap:8px;border-top:1px solid var(--line)}
-.report h4{margin:0;font:700 .95rem/1.3 var(--display)}
-.report dl{margin:0;display:grid;gap:6px}
-.report dl div{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;border-top:1px dashed var(--line);padding-top:6px}
+.opts em{font-style:normal;border:1px solid var(--line2);border-radius:20px;padding:4px 10px;color:var(--ink)}
+.opts em.on{background:rgba(255,46,62,.18);border-color:var(--red)}
+.field{border:1px solid var(--line2);border-radius:6px;padding:8px 10px;color:var(--ink);background:var(--bg)}
+.send{background:var(--red);color:#fff;text-align:center;font-weight:600;border-radius:6px;padding:10px;font-size:13.5px;margin-top:4px}
+.wa-head{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;margin-bottom:10px}
+.wa-head svg{color:var(--wa)}
+.bubble{background:var(--waBubble);border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13px;color:#e8f5ee;position:relative}
+.bubble .t{display:block;text-align:right;font-size:10.5px;color:#8fb8a2;margin-top:4px}
+.report{margin-top:14px;border-top:1px solid var(--line2);padding-top:14px}
+.report h4{font-size:14px;font-weight:600;margin-bottom:8px}
+.report dl{display:grid;gap:6px;font-size:13px}
+.report dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line2);padding-bottom:6px}
 .report dt{color:var(--muted)}
-.report dd{margin:0;font-weight:600;color:var(--muted)}
-.report p{font-size:.78rem;color:var(--muted)}
+.report dd{font-variant-numeric:tabular-nums;color:var(--dim)}
+.report p{font-size:12px;color:var(--dim);margin-top:10px}
 
-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.88rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1000px}
+.step{position:relative;border:1px solid var(--line2);border-radius:14px;padding:28px 24px 30px;background:linear-gradient(180deg,#160d10,#0d0809);transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s;min-height:260px}
+.step:hover{border-color:var(--line)}
+.step .num{font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,rgba(255,46,62,.9),rgba(255,46,62,.05));-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateZ(40px);display:block}
+.step .when{display:inline-block;margin-top:20px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red2);transform:translateZ(30px)}
+.step h3{font-size:20px;font-weight:600;margin:6px 0 8px;transform:translateZ(25px)}
+.step p{color:var(--muted);font-size:14.5px;transform:translateZ(15px)}
+.step .glow{position:absolute;inset:0;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,46,62,.16),transparent 60%)}
+.step:hover .glow{opacity:1}
+.money{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.money>span{flex:1 1 300px;border:1px solid var(--line2);border-radius:var(--radius);background:var(--bg2);padding:16px 18px;font-size:15px;color:var(--muted)}
+.money b{color:var(--ink);font-weight:600;margin-right:6px}
+
+/* WHO + LANGUAGES */
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:64px}
+.split>div{min-width:0}
+.split h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:26px}
+.trades{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.trades li{border:1px solid var(--line2);border-radius:30px;padding:8px 15px;font-size:14px;background:var(--bg2);transition:border-color .2s,color .2s}
+.trades li:hover{border-color:var(--red);color:var(--pink)}
+.langlist{list-style:none;display:grid;gap:0}
+.langlist li{display:flex;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line2);font-size:16px}
+.langlist li:last-child{border-bottom:1px solid var(--line2)}
+.langlist code{font-family:inherit;font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--red);width:28px}
+
+/* WHY */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why div{padding:26px;border-left:1px solid var(--line)}
+.why h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.why p{color:var(--muted);font-size:15px}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line2);padding:22px 0}
+.faq details:last-child{border-bottom:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;font-size:19px;font-weight:500;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-size:24px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:12px;max-width:680px}
+
+/* FINAL */
+.final{position:relative;min-height:640px;display:flex;align-items:center;text-align:center;overflow:hidden;border-top:1px solid var(--line2)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 55% at 50% 50%,rgba(10,7,8,.92),rgba(10,7,8,.35) 70%,transparent);z-index:1}
+.final .wrap{position:relative;z-index:2;width:100%}
+.final h2{max-width:640px;margin:0 auto}
+.final p{color:var(--muted);max-width:520px;margin:18px auto 32px;font-size:17px}
+.final .cta-row{justify-content:center}
+.contact-line{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--muted)}
+.contact-line a:hover{color:var(--ink)}
+.contact-line span,.contact-line a{display:inline-flex;gap:7px;align-items:center}
+.contact-line svg{width:15px;height:15px;color:var(--red)}
+
+footer{border-top:1px solid var(--line2);padding:46px 0 34px;font-size:14px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot>div{min-width:0}
+.foot h4{color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a:hover{color:var(--ink)}
+.copy{margin-top:40px;padding-top:22px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+
+/* reveal: visible by default, animated only once JS is running */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1060px){.links{gap:18px}}
+@media (max-width:960px){
+  .links{display:none}
+  .burger{display:block}
+  header.open .links{display:flex;position:absolute;top:calc(68px + env(safe-area-inset-top,0px));left:0;right:0;flex-direction:column;gap:0;background:rgba(10,7,8,.97);border-bottom:1px solid var(--line2);padding:8px max(24px,env(safe-area-inset-right,0px)) 18px max(24px,env(safe-area-inset-left,0px))}
+  header.open .links a{padding:12px 0}
+  .navr>.btn{display:none}
+  .svc{grid-template-columns:1fr}
+  .stage{display:none}
+  .svc-item .more{display:block}
+  .ex-grid{grid-template-columns:1fr;max-width:520px}
+  .steps{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:56px}
+  .why{grid-template-columns:1fr}
+  .callout{flex-direction:column;align-items:flex-start;padding:26px}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .logo small{display:none}
+  .lang button{padding:7px 7px}
+  .steps{grid-template-columns:1fr}
+  .step{min-height:0}
+  section{padding:80px 0}
+  .hero{align-items:flex-end;padding-bottom:80px}
+  .lead{font-size:16px}
+  .scroll-hint{display:none}
+  .ex-flag{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%276%27 y=%2734%27 width=%2713%27 height=%2724%27 rx=%272.5%27 fill=%27%239fb8ff%27/%3E%3Crect x=%2725.5%27 y=%2721%27 width=%2713%27 height=%2737%27 rx=%272.5%27 fill=%27%232f6bff%27/%3E%3Crect x=%2745%27 y=%276%27 width=%2713%27 height=%2752%27 rx=%272.5%27 fill=%27%231c2a4a%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%276%27 y=%2734%27 width=%2713%27 height=%2724%27 rx=%272.5%27 fill=%27%23ffb3b9%27/%3E%3Crect x=%2725.5%27 y=%2721%27 width=%2713%27 height=%2737%27 rx=%272.5%27 fill=%27%23ff6b4a%27/%3E%3Crect x=%2745%27 y=%276%27 width=%2713%27 height=%2752%27 rx=%272.5%27 fill=%27%23ff2e3e%27/%3E%3C/svg%3E">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="0 0 64 64"><rect x="6" y="34" width="13" height="24" rx="2.5" fill="#9fb8ff"/><rect x="25.5" y="21" width="13" height="37" rx="2.5" fill="#2f6bff"/><rect x="45" y="6" width="13" height="52" rx="2.5" fill="currentColor"/></symbol>
+  <defs><linearGradient id="lg" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ff2e3e"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 64 64"><rect x="6" y="34" width="13" height="24" rx="2.5" fill="#ffb3b9"/><rect x="25.5" y="21" width="13" height="37" rx="2.5" fill="#ff6b4a"/><rect x="45" y="6" width="13" height="52" rx="2.5" fill="#ff2e3e"/></symbol>
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10.2 4.4 10.2 6v2.5H8V12h2.2v10H14V12h2.8l.4-3.5H14Z"/></symbol>
+  <symbol id="ph" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="ml" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
 </svg>
 
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Pop Agency">
-      <svg width="34" height="34" style="color:var(--navy)"><use href="#logo"/></svg>
-      <div><b>POP</b><span>AGENCY</span></div>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Pop Agency">
+      <svg><use href="#logo"/></svg>
+      <span>Pop Agency <small>Bruxelles</small></span>
     </a>
-    <div class="langs" role="group" aria-label="Langue / Taal / Language / Limbă">
-      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-      <button type="button" data-lang="nl" aria-pressed="false">NL</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+    <nav class="links" id="links">
+      <a href="#services" data-t="n1"></a>
+      <a href="#exemple" data-t="n2"></a>
+      <a href="#essai" data-t="n3"></a>
+      <a href="#faq" data-t="n4"></a>
+      <a href="#contact" data-t="n5"></a>
+    </nav>
+    <div class="navr">
+      <div class="lang" role="group" aria-label="Langue / Taal / Language / Limbă">
+        <button type="button" data-l="fr">FR</button><button type="button" data-l="nl">NL</button><button type="button" data-l="en">EN</button><button type="button" data-l="ro">RO</button>
+      </div>
+      <a href="https://wa.me/32497464606" target="_blank" rel="noopener" class="btn"><svg><use href="#wa"/></svg>WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
     </div>
-    <a class="btn btn-main" href="https://wa.me/32497464606" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#wa"/></svg><span data-t="nav_cta">WhatsApp</span></a>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div class="copy">
-        <p class="eyebrow" data-t="eyebrow"></p>
-        <h1 data-t="h1"></h1>
-        <p class="lead" data-t="lead"></p>
-        <div class="ctas">
-          <a class="btn btn-main" href="https://wa.me/32497464606" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#wa"/></svg><span data-t="cta_wa"></span></a>
-          <a class="btn btn-ghost" href="#trial" data-t="cta_how"></a>
-        </div>
-        <p class="trial-note" data-t="trial_note"></p>
+<section class="hero">
+  <canvas id="hero3d" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-txt">
+      <div class="eyebrow rv" data-t="h_eye"></div>
+      <h1 class="rv" data-t="h1"></h1>
+      <p class="lead rv" data-t="h_lead"></p>
+      <div class="cta-row rv">
+        <a href="https://wa.me/32497464606" target="_blank" rel="noopener" class="btn"><svg><use href="#wa"/></svg><span data-t="cta_wa"></span></a>
+        <a href="#essai" class="btn ghost" data-t="cta_how"></a>
       </div>
-
-      <aside class="lead-card" aria-label="Example">
-        <div class="lc-top"><span class="lc-dot"></span><span data-t="lc_new"></span><span class="lc-tag" data-t="lc_example"></span></div>
-        <p class="lc-title" data-t="lc_title"></p>
-        <dl class="lc-rows">
-          <div><dt data-t="lc_k1"></dt><dd>Anderlecht</dd></div>
-          <div><dt data-t="lc_k2"></dt><dd data-t="lc_v2"></dd></div>
-          <div><dt data-t="lc_k3"></dt><dd>Facebook</dd></div>
-        </dl>
-        <div class="lc-call">
-          <span class="bars" aria-hidden="true"><i style="height:9px;background:var(--blue-soft)"></i><i style="height:14px;background:var(--blue)"></i><i style="height:20px;background:var(--navy)"></i></span>
-          <span data-t="lc_call"></span>
-        </div>
-      </aside>
+      <p class="trial-note rv" data-t="trial_note"></p>
     </div>
   </div>
+  <div class="scroll-hint"><span>Scroll</span><i></i></div>
+</section>
 
-  <section id="what">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow" data-t="what_eye"></p><h2 data-t="what_h"></h2></div>
-      <div class="grid3">
-        <div class="feat">
-          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></div>
-          <h3 data-t="f1_h"></h3><p data-t="f1_p"></p>
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow" data-t="s_eye"></div>
+      <h2 data-t="s_h"></h2>
+      <p data-t="s_p"></p>
+    </div>
+    <div class="svc">
+      <ol class="svc-list" id="svcList"></ol>
+      <div class="stage rv">
+        <div class="panel" id="panel">
+          <canvas id="panelNet"></canvas>
+          <div class="flow" id="flow"></div>
         </div>
-        <div class="feat">
-          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-          <h3 data-t="f2_h"></h3><p data-t="f2_p"></p>
-        </div>
-        <div class="feat">
-          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-          <h3 data-t="f3_h"></h3><p data-t="f3_p"></p>
-        </div>
+        <div class="cap"><b id="capN">01</b><span data-t="cap"></span><span class="t" id="capT"></span></div>
+        <div class="incl" id="incl"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="alt" id="example">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow" data-t="d_eye"></p><h2 data-t="d_h"></h2><p data-t="d_p"></p></div>
-      <div class="demo-flag"><span class="tag" data-t="d_tag"></span><p data-t="d_flag"></p></div>
-      <div class="demo">
-        <div>
-          <p class="step-k"><i>1</i><span><span data-t="d1_k"></span><small data-t="d1_s"></small></span></p>
-          <div class="mock">
-            <div class="fb-top"><span class="fb-av">DR</span><div><b data-t="d_biz"></b><span data-t="d_spons"></span></div></div>
-            <p class="fb-txt" data-t="d_ad"></p>
-            <div class="fb-photo"><img src="demo-bathroom.jpg" width="964" height="600" alt="" loading="lazy"><span class="pb" data-t="d_before"></span><span class="pa" data-t="d_after"></span><small data-t="d_ai"></small></div>
-            <div class="fb-cta"><div><small>Facebook</small><b data-t="d_ad_h"></b></div><span data-t="d_ad_btn"></span></div>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="callout rv">
+      <div>
+        <h3 data-t="c_h"></h3>
+        <p data-t="c_p"></p>
+      </div>
+      <a href="#essai" class="btn"><span data-t="cta_how"></span><svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="exemple" style="background:linear-gradient(180deg,transparent,#0e090a 30%,#0e090a 70%,transparent)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow" data-t="d_eye"></div>
+      <h2 data-t="d_h"></h2>
+      <p data-t="d_p"></p>
+    </div>
+    <div class="ex-flag rv"><span class="tag" data-t="d_tag"></span><p data-t="d_flag"></p></div>
+    <div class="ex-grid">
+      <div class="ex-col rv">
+        <p class="ex-k"><i>1</i><span><span data-t="d1_k"></span><small data-t="d1_s"></small></span></p>
+        <div class="mock">
+          <div class="fb-top"><span class="fb-av">DR</span><div><b data-t="d_biz"></b><span data-t="d_spons"></span></div></div>
+          <p class="fb-txt" data-t="d_ad"></p>
+          <div class="fb-photo"><img src="demo-bathroom.jpg" width="964" height="600" alt="" loading="lazy"><span class="pb" data-t="d_before"></span><span class="pa" data-t="d_after"></span><small data-t="d_ai"></small></div>
+          <div class="fb-cta"><div><small>Facebook</small><b data-t="d_ad_h"></b></div><span data-t="d_ad_btn"></span></div>
+        </div>
+      </div>
+      <div class="ex-col rv">
+        <p class="ex-k"><i>2</i><span><span data-t="d2_k"></span><small data-t="d2_s"></small></span></p>
+        <div class="mock form">
+          <h4 data-t="d_f_h"></h4>
+          <div class="q"><span data-t="d_f_q1"></span><div class="opts"><em class="on" data-t="d_f_o1"></em><em data-t="d_f_o2"></em><em data-t="d_f_o3"></em></div></div>
+          <div class="q"><span data-t="d_f_q2"></span><div class="field">1070 Anderlecht</div></div>
+          <div class="q"><span data-t="d_f_q3"></span><div class="opts"><em data-t="d_f_w1"></em><em class="on" data-t="d_f_w2"></em><em data-t="d_f_w3"></em></div></div>
+          <div class="q"><span data-t="d_f_q4"></span><div class="field">+32 4xx xx xx xx</div></div>
+          <div class="send" data-t="d_f_send"></div>
+        </div>
+      </div>
+      <div class="ex-col rv">
+        <p class="ex-k"><i>3</i><span><span data-t="d3_k"></span><small data-t="d3_s"></small></span></p>
+        <div class="mock">
+          <div class="wa-head"><svg width="16" height="16"><use href="#wa"/></svg><span>Pop Agency</span></div>
+          <div class="bubble"><span data-t="d_wa"></span><span class="t">09:14</span></div>
+          <div class="report">
+            <h4 data-t="d_r_h"></h4>
+            <dl>
+              <div><dt data-t="d_r1"></dt><dd>— €</dd></div>
+              <div><dt data-t="d_r2"></dt><dd>—</dd></div>
+              <div><dt data-t="d_r3"></dt><dd>— €</dd></div>
+              <div><dt data-t="d_r4"></dt><dd>—</dd></div>
+            </dl>
+            <p data-t="d_r_note"></p>
           </div>
         </div>
-        <div>
-          <p class="step-k"><i>2</i><span><span data-t="d2_k"></span><small data-t="d2_s"></small></span></p>
-          <div class="mock form">
-            <h4 data-t="d_f_h"></h4>
-            <div class="q"><span data-t="d_f_q1"></span><div class="opts"><em class="on" data-t="d_f_o1"></em><em data-t="d_f_o2"></em><em data-t="d_f_o3"></em></div></div>
-            <div class="q"><span data-t="d_f_q2"></span><div class="field">1070 Anderlecht</div></div>
-            <div class="q"><span data-t="d_f_q3"></span><div class="opts"><em data-t="d_f_w1"></em><em class="on" data-t="d_f_w2"></em><em data-t="d_f_w3"></em></div></div>
-            <div class="q"><span data-t="d_f_q4"></span><div class="field">+32 4xx xx xx xx</div></div>
-            <div class="send" data-t="d_f_send"></div>
-          </div>
-        </div>
-        <div>
-          <p class="step-k"><i>3</i><span><span data-t="d3_k"></span><small data-t="d3_s"></small></span></p>
-          <div class="mock">
-            <div class="wa">
-              <div class="wa-head"><svg width="16" height="16" style="color:#25d366"><use href="#wa"/></svg><span>Pop Agency</span></div>
-              <div class="bubble"><span data-t="d_wa"></span><span class="t">09:14</span></div>
-            </div>
-            <div class="report">
-              <h4 data-t="d_r_h"></h4>
-              <dl>
-                <div><dt data-t="d_r1"></dt><dd>— €</dd></div>
-                <div><dt data-t="d_r2"></dt><dd>—</dd></div>
-                <div><dt data-t="d_r3"></dt><dd>— €</dd></div>
-                <div><dt data-t="d_r4"></dt><dd>—</dd></div>
-              </dl>
-              <p data-t="d_r_note"></p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="trial">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow" data-t="trial_eye"></p><h2 data-t="trial_h"></h2><p data-t="trial_p"></p></div>
-      <ol class="steps">
-        <li><span class="when" data-t="s1_w"></span><h3 data-t="s1_h"></h3><p data-t="s1_p"></p></li>
-        <li><span class="when" data-t="s2_w"></span><h3 data-t="s2_h"></h3><p data-t="s2_p"></p></li>
-        <li><span class="when" data-t="s3_w"></span><h3 data-t="s3_h"></h3><p data-t="s3_p"></p></li>
-        <li><span class="when" data-t="s4_w"></span><h3 data-t="s4_h"></h3><p data-t="s4_p"></p></li>
-      </ol>
-      <div class="money">
-        <span><b data-t="m1_k"></b><span data-t="m1_v"></span></span>
-        <span><b data-t="m2_k"></b><span data-t="m2_v"></span></span>
-      </div>
+<section id="essai">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow" data-t="p_eye"></div>
+      <h2 data-t="p_h"></h2>
+      <p data-t="p_p"></p>
     </div>
-  </section>
+    <div class="steps">
+      <div class="step rv"><span class="glow"></span><span class="num">01</span><span class="when" data-t="s1_w"></span><h3 data-t="s1_h"></h3><p data-t="s1_p"></p></div>
+      <div class="step rv"><span class="glow"></span><span class="num">02</span><span class="when" data-t="s2_w"></span><h3 data-t="s2_h"></h3><p data-t="s2_p"></p></div>
+      <div class="step rv"><span class="glow"></span><span class="num">03</span><span class="when" data-t="s3_w"></span><h3 data-t="s3_h"></h3><p data-t="s3_p"></p></div>
+      <div class="step rv"><span class="glow"></span><span class="num">04</span><span class="when" data-t="s4_w"></span><h3 data-t="s4_h"></h3><p data-t="s4_p"></p></div>
+    </div>
+    <div class="money rv">
+      <span><b data-t="m1_k"></b><span data-t="m1_v"></span></span>
+      <span><b data-t="m2_k"></b><span data-t="m2_v"></span></span>
+    </div>
+  </div>
+</section>
 
-  <section class="alt" id="who">
-    <div class="wrap split">
-      <div style="display:grid;gap:18px;min-width:0">
-        <p class="eyebrow" data-t="who_eye"></p>
-        <h2 data-t="who_h"></h2>
-        <ul class="chips" data-list="trades"></ul>
-      </div>
-      <div style="display:grid;gap:18px;min-width:0">
-        <p class="eyebrow" data-t="lang_eye"></p>
-        <h2 data-t="lang_h"></h2>
-        <ul class="langlist">
-          <li><code>FR</code><span>Français</span></li>
-          <li><code>NL</code><span>Nederlands</span></li>
-          <li><code>EN</code><span>English</span></li>
-          <li><code>RO</code><span>Română</span></li>
-          <li><code>ES</code><span>Español</span></li>
-        </ul>
-      </div>
+<section style="padding-top:20px">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow" data-t="who_eye"></div>
+      <h2 data-t="who_h"></h2>
+      <ul class="trades" id="trades"></ul>
     </div>
-  </section>
+    <div class="rv">
+      <div class="eyebrow" data-t="lang_eye"></div>
+      <h2 data-t="lang_h"></h2>
+      <ul class="langlist">
+        <li><code>FR</code><span>Français</span></li>
+        <li><code>NL</code><span>Nederlands</span></li>
+        <li><code>EN</code><span>English</span></li>
+        <li><code>RO</code><span>Română</span></li>
+        <li><code>ES</code><span>Español</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <section id="faq">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">FAQ</p><h2 data-t="faq_h"></h2></div>
-      <div class="faq">
-        <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
-        <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
-        <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
-        <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
-      </div>
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow" data-t="w_eye"></div>
+      <h2 data-t="w_h"></h2>
     </div>
-  </section>
+    <div class="why">
+      <div class="rv"><h3 data-t="w1h"></h3><p data-t="w1p"></p></div>
+      <div class="rv"><h3 data-t="w2h"></h3><p data-t="w2p"></p></div>
+      <div class="rv"><h3 data-t="w3h"></h3><p data-t="w3p"></p></div>
+    </div>
+  </div>
+</section>
 
-  <section class="alt" id="contact">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Contact</p><h2 data-t="c_h"></h2><p data-t="c_p"></p></div>
-      <div class="contact">
-        <div class="cbox">
-          <span class="k">WhatsApp</span><span class="v">+32 497 46 46 06</span>
-          <a class="btn btn-main" href="https://wa.me/32497464606" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#wa"/></svg><span data-t="c_wa"></span></a>
-        </div>
-        <div class="cbox">
-          <span class="k">E-mail</span><span class="v">popagency.alex@gmail.com</span>
-          <a class="btn btn-ghost" href="mailto:popagency.alex@gmail.com" data-t="c_mail"></a>
-        </div>
-      </div>
-      <p style="margin-top:20px;color:var(--muted)"><span data-t="c_fb"></span> <a href="https://www.facebook.com/profile.php?id=61596453911524" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Pop Agency</a></p>
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">FAQ</div>
+      <h2 data-t="f_h"></h2>
     </div>
-  </section>
+    <div class="faq rv">
+      <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+      <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+      <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+      <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+      <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="rv" data-t="z_h"></h2>
+    <p class="rv" data-t="z_p"></p>
+    <div class="cta-row rv">
+      <a href="https://wa.me/32497464606" target="_blank" rel="noopener" class="btn"><svg><use href="#wa"/></svg><span data-t="z_wa"></span></a>
+      <a href="mailto:popagency.alex@gmail.com" class="btn ghost" data-t="z_mail"></a>
+    </div>
+    <div class="contact-line rv">
+      <span><svg><use href="#ph"/></svg>+32 497 46 46 06</span>
+      <span><svg><use href="#ml"/></svg>popagency.alex@gmail.com</span>
+      <span><svg><use href="#pin"/></svg>Bruxelles / Brussel</span>
+      <a href="https://www.instagram.com/popagency.alex/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@popagency.alex</a>
+      <a href="https://www.facebook.com/profile.php?id=61596453911524" target="_blank" rel="noopener"><svg><use href="#fb"/></svg>Facebook</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Pop Agency · Alex Pop · Bruxelles / Brussel</span>
-    <span data-t="foot"></span>
-    <a href="https://www.facebook.com/profile.php?id=61596453911524" target="_blank" rel="noopener">Facebook</a>
+    <div class="foot">
+      <div><div class="logo" style="margin-bottom:12px"><svg><use href="#logo"/></svg><span>Pop Agency</span></div><p data-t="ft"></p></div>
+      <div><h4 data-t="ft1"></h4><ul><li><a href="#services" data-t="n1"></a></li><li><a href="#exemple" data-t="n2"></a></li><li><a href="#essai" data-t="n3"></a></li><li><a href="#faq" data-t="n4"></a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="https://wa.me/32497464606" target="_blank" rel="noopener">WhatsApp +32 497 46 46 06</a></li>
+        <li><a href="mailto:popagency.alex@gmail.com">popagency.alex@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/popagency.alex/" target="_blank" rel="noopener">Instagram @popagency.alex</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61596453911524" target="_blank" rel="noopener">Facebook · Pop Agency</a></li>
+      </ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Pop Agency · Alex Pop · Bruxelles / Brussel</span><span data-t="ft3"></span></div>
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const T={
-fr:{nav_cta:"WhatsApp",d_ai:"Photos générées par IA pour l'exemple",d_eye:"Exemple de projet",d_h:"Voici exactement ce que vous recevriez.",d_p:"Pour vous montrer le travail concret, j'ai monté une campagne complète pour une entreprise de rénovation imaginaire à Anderlecht. Même format, même qualité que pour un vrai client.",d_tag:"Exemple fictif",d_flag:"<b>Démo Rénovation n'existe pas.</b> C'est une entreprise inventée pour cet exemple. Ce n'est pas un client et il n'y a pas de résultats réels ici. Pour votre entreprise, on utilise vos photos et vos vrais chantiers.",d1_k:"La publicité",d1_s:"Facebook et Instagram, ciblée sur votre commune",d_biz:"Démo Rénovation",d_spons:"Sponsorisé · Exemple",d_ad:"Votre salle de bain refaite à neuf, sans mauvaise surprise. 🛁<br>Anderlecht, Forest, Saint-Gilles et environs. Devis gratuit sur place, prix fixe annoncé avant le début des travaux.",d_before:"AVANT",d_after:"APRÈS",d_ad_h:"Devis gratuit en 48 h",d_ad_btn:"Demander un devis",d2_k:"Le formulaire",d2_s:"Le client répond à 4 questions sans quitter Facebook",d_f_h:"Votre projet de salle de bain",d_f_q1:"Type de travaux",d_f_o1:"Rénovation complète",d_f_o2:"Douche seule",d_f_o3:"Carrelage",d_f_q2:"Votre commune",d_f_q3:"Quand ?",d_f_w1:"Urgent",d_f_w2:"Dans 1 mois",d_f_w3:"Plus tard",d_f_q4:"Téléphone",d_f_send:"Envoyer ma demande",d3_k:"La demande et le bilan",d3_s:"Sur votre WhatsApp en quelques secondes",d_wa:"<b>Nouvelle demande 🔔</b><br>Rénovation complète salle de bain<br>1070 Anderlecht · dans 1 mois<br>Tél. : +32 4xx xx xx xx<br>👉 Rappelez dans les 5 minutes.",d_r_h:"Bilan du jour 14",d_r1:"Budget dépensé",d_r2:"Demandes reçues",d_r3:"Coût par demande",d_r4:"Devis signés (selon vous)",d_r_note:"Les cases sont vides exprès : ce sont vos vrais chiffres qui les remplissent, après l'essai.",
-eyebrow:"Bruxelles · Artisans et bâtiment",
-h1:"Plus de demandes de devis, chaque semaine.",
-lead:"Je lance et gère vos publicités Facebook et Instagram pour que des clients de votre région vous demandent un devis. Chaque demande vous arrive tout de suite, pour que vous puissiez rappeler avant la concurrence.",
+document.documentElement.classList.add('js');
+/* ---------- services: [title, text, 4 flow steps, 3 included] ---------- */
+const SERVICES = {
+ fr:[
+  ["Publicités Facebook et Instagram","Des pubs ciblées sur votre commune et vos travaux, avec les photos de vos vrais chantiers. Je les écris, je les lance et je les ajuste.",["Pub","Formulaire","Demande","Vous rappelez"],["Textes et visuels","Ciblage sur votre zone","Ajustées en continu"]],
+  ["Chaque demande, tout de suite","Nom, téléphone et type de travaux arrivent sur votre WhatsApp en quelques secondes. Un client rappelé en 5 minutes signe bien plus souvent.",["Formulaire","WhatsApp","Rappel en 5 min","Devis"],["Alerte en quelques secondes","Toutes les infos du client","Aussi le soir et le week-end"]],
+  ["Un bilan simple","Combien vous avez dépensé, combien de demandes, combien chaque demande a coûté. En clair, sans jargon.",["Budget","Demandes","Coût par demande","Votre décision"],["Chiffres clairs","Sans jargon","Votre compte pub reste à vous"]],
+  ["Réseaux sociaux","Des publications régulières, pour que votre page ait l'air active quand un client vient vérifier qui vous êtes.",["Planning","Publication","Validation","En ligne"],["Calendrier du mois","Textes et visuels","Vous validez avant"]],
+  ["Site web","Un site simple et rapide sur téléphone, avec un bouton WhatsApp pour que le visiteur vous contacte.",["Visiteur","Page","WhatsApp","Demande"],["Pensé pour le téléphone","Bouton WhatsApp","Plusieurs langues possibles"]]
+ ],
+ nl:[
+  ["Facebook- en Instagram-advertenties","Advertenties gericht op uw gemeente en uw werk, met foto's van uw echte werven. Ik schrijf ze, zet ze online en stuur ze bij.",["Advertentie","Formulier","Aanvraag","U belt terug"],["Teksten en beelden","Gericht op uw regio","Doorlopend bijgestuurd"]],
+  ["Elke aanvraag, meteen","Naam, telefoon en soort werk komen binnen enkele seconden op uw WhatsApp. Een klant die binnen 5 minuten wordt teruggebeld, tekent veel vaker.",["Formulier","WhatsApp","Bellen binnen 5 min","Offerte"],["Melding binnen seconden","Alle info van de klant","Ook 's avonds en in het weekend"]],
+  ["Een eenvoudig overzicht","Hoeveel u uitgaf, hoeveel aanvragen, wat elke aanvraag kostte. Duidelijk, zonder jargon.",["Budget","Aanvragen","Kost per aanvraag","Uw beslissing"],["Duidelijke cijfers","Zonder jargon","Uw advertentieaccount blijft van u"]],
+  ["Sociale media","Regelmatige posts, zodat uw pagina actief oogt wanneer een klant komt kijken wie u bent.",["Planning","Post","Goedkeuring","Online"],["Maandkalender","Teksten en beelden","U keurt eerst goed"]],
+  ["Website","Een eenvoudige site die snel werkt op de gsm, met een WhatsApp-knop zodat bezoekers u contacteren.",["Bezoeker","Pagina","WhatsApp","Aanvraag"],["Gemaakt voor de gsm","WhatsApp-knop","Meerdere talen mogelijk"]]
+ ],
+ en:[
+  ["Facebook and Instagram ads","Ads aimed at your area and your kind of work, using photos of your real jobs. I write them, launch them and keep adjusting them.",["Ad","Form","Request","You call back"],["Copy and visuals","Targeted to your area","Adjusted as we go"]],
+  ["Every request, right away","Name, phone and type of job land on your WhatsApp within seconds. A customer called back within 5 minutes signs far more often.",["Form","WhatsApp","Call in 5 min","Quote"],["Alert within seconds","All the customer's details","Evenings and weekends too"]],
+  ["A simple report","What you spent, how many requests came in, what each one cost. Plain numbers, no jargon.",["Budget","Requests","Cost per request","Your call"],["Clear numbers","No jargon","Your ad account stays yours"]],
+  ["Social media","Regular posts, so your page looks active when a customer checks who you are.",["Plan","Post","Approval","Live"],["Monthly calendar","Copy and visuals","You approve first"]],
+  ["Website","A simple site that's fast on a phone, with a WhatsApp button so visitors get in touch.",["Visitor","Page","WhatsApp","Request"],["Built for phones","WhatsApp button","Several languages possible"]]
+ ],
+ ro:[
+  ["Reclame pe Facebook și Instagram","Reclame pentru comuna și meseria dumneavoastră, cu poze de pe șantierele dumneavoastră reale. Le scriu, le lansez și le ajustez.",["Reclamă","Formular","Cerere","Sunați înapoi"],["Texte și imagini","Pe zona dumneavoastră","Ajustate pe parcurs"]],
+  ["Fiecare cerere, imediat","Numele, telefonul și tipul lucrării ajung pe WhatsApp în câteva secunde. Un client sunat în 5 minute semnează mult mai des.",["Formular","WhatsApp","Apel în 5 min","Ofertă"],["Alertă în câteva secunde","Toate datele clientului","Și seara, și în weekend"]],
+  ["Un raport simplu","Cât ați cheltuit, câte cereri au venit, cât a costat fiecare. Cifre clare, fără jargon.",["Buget","Cereri","Cost pe cerere","Decizia dvs."],["Cifre clare","Fără jargon","Contul de reclame rămâne al dvs."]],
+  ["Social media","Postări regulate, ca pagina să arate activă când un client verifică cine sunteți.",["Plan","Postare","Aprobare","Online"],["Calendar lunar","Texte și imagini","Aprobați înainte"]],
+  ["Site web","Un site simplu și rapid pe telefon, cu buton de WhatsApp ca vizitatorii să vă contacteze.",["Vizitator","Pagină","WhatsApp","Cerere"],["Gândit pentru telefon","Buton WhatsApp","Mai multe limbi, la cerere"]]
+ ]
+};
+const TRADES = {
+ fr:["Rénovation","Construction","Électricité","Plomberie","Chauffage","Toiture","Peinture","Carrelage","Menuiserie","Châssis","Jardins","Déménagement"],
+ nl:["Renovatie","Bouw","Elektriciteit","Loodgieterij","Verwarming","Daken","Schilderwerk","Tegelwerk","Schrijnwerk","Ramen","Tuinen","Verhuizingen"],
+ en:["Renovation","Construction","Electrical","Plumbing","Heating","Roofing","Painting","Tiling","Carpentry","Windows","Gardens","Removals"],
+ ro:["Renovări","Construcții","Electricitate","Instalații sanitare","Încălzire","Acoperișuri","Zugrăveli","Faianță și gresie","Tâmplărie","Ferestre","Grădini","Mutări"]
+};
+const T = {
+fr:{n1:"Services",n2:"Exemple",n3:"Essai gratuit",n4:"FAQ",n5:"Contact",
+h_eye:"Bruxelles · Artisans et bâtiment",h1:"Plus de demandes de devis, <em>chaque semaine.</em>",
+h_lead:"Je lance et gère vos publicités Facebook et Instagram pour que des clients de votre région vous demandent un devis. Chaque demande vous arrive tout de suite, pour que vous puissiez rappeler avant la concurrence.",
 cta_wa:"Écrivez-moi sur WhatsApp",cta_how:"Comment marche l'essai",
 trial_note:"<strong>Essai de 14 jours, sans engagement.</strong> Vous payez seulement la pub, directement à Facebook. Mon travail est gratuit pendant l'essai.",
-lc_new:"Nouvelle demande · il y a 2 min",lc_example:"Exemple",lc_title:"Rénovation salle de bain",lc_k1:"Commune",lc_k2:"Délai",lc_v2:"Dans 1 mois",lc_k3:"Source",lc_call:"Envoyée sur votre WhatsApp. À vous de rappeler.",
-what_eye:"Ce que je fais",what_h:"Vous faites le chantier. Je m'occupe d'amener les clients.",
-f1_h:"Publicités Facebook et Instagram",f1_p:"Des pubs ciblées sur votre commune et vos travaux, avec des photos de vos vrais chantiers. Je les écris, je les lance et je les ajuste.",
-f2_h:"Chaque demande, tout de suite",f2_p:"Nom, téléphone et type de travaux arrivent directement sur votre téléphone. Un client rappelé en 5 minutes signe bien plus souvent qu'un client rappelé le lendemain.",
-f3_h:"Un bilan simple",f3_p:"Combien vous avez dépensé, combien de demandes, combien chaque demande a coûté. En clair, sans jargon.",
-trial_eye:"L'essai de 14 jours",trial_h:"Vous jugez sur les résultats, pas sur des promesses.",trial_p:"Pas de contrat, pas de frais cachés. Si l'essai ne vous apporte rien, on s'arrête là.",
+s_eye:"Services",s_h:"Vous faites le chantier. Je m'occupe d'amener les clients.",s_p:"Passez la souris sur un service pour voir comment ça marche.",cap:"Comment ça marche",
+c_h:"Essai de 14 jours, sans engagement.",c_p:"Vous payez seulement la pub, directement à Facebook. Mon travail est gratuit pendant l'essai. Si ça ne vous apporte rien, on s'arrête là.",
+d_eye:"Exemple de projet",d_h:"Voici exactement ce que vous recevriez.",d_p:"Pour vous montrer le travail concret, j'ai monté une campagne complète pour une entreprise de rénovation imaginaire à Anderlecht. Même format, même qualité que pour un vrai client.",d_tag:"Exemple fictif",d_flag:"<b>Démo Rénovation n'existe pas.</b> C'est une entreprise inventée pour cet exemple. Ce n'est pas un client et il n'y a pas de résultats réels ici. Pour votre entreprise, on utilise vos photos et vos vrais chantiers.",d1_k:"La publicité",d1_s:"Facebook et Instagram, ciblée sur votre commune",d_biz:"Démo Rénovation",d_spons:"Sponsorisé · Exemple",d_ad:"Votre salle de bain refaite à neuf, sans mauvaise surprise. 🛁<br>Anderlecht, Forest, Saint-Gilles et environs. Devis gratuit sur place, prix fixe annoncé avant le début des travaux.",d_before:"AVANT",d_after:"APRÈS",d_ai:"Photos générées par IA pour l'exemple",d_ad_h:"Devis gratuit en 48 h",d_ad_btn:"Demander un devis",d2_k:"Le formulaire",d2_s:"Le client répond à 4 questions sans quitter Facebook",d_f_h:"Votre projet de salle de bain",d_f_q1:"Type de travaux",d_f_o1:"Rénovation complète",d_f_o2:"Douche seule",d_f_o3:"Carrelage",d_f_q2:"Votre commune",d_f_q3:"Quand ?",d_f_w1:"Urgent",d_f_w2:"Dans 1 mois",d_f_w3:"Plus tard",d_f_q4:"Téléphone",d_f_send:"Envoyer ma demande",d3_k:"La demande et le bilan",d3_s:"Sur votre WhatsApp en quelques secondes",d_wa:"<b>Nouvelle demande 🔔</b><br>Rénovation complète salle de bain<br>1070 Anderlecht · dans 1 mois<br>Tél. : +32 4xx xx xx xx<br>👉 Rappelez dans les 5 minutes.",d_r_h:"Bilan du jour 14",d_r1:"Budget dépensé",d_r2:"Demandes reçues",d_r3:"Coût par demande",d_r4:"Devis signés (selon vous)",d_r_note:"Les cases sont vides exprès : ce sont vos vrais chiffres qui les remplissent, après l'essai.",
+p_eye:"L'essai de 14 jours",p_h:"Vous jugez sur les résultats, pas sur des promesses.",p_p:"Pas de contrat, pas de frais cachés.",
 s1_w:"Jour 0",s1_h:"Un appel de 10 minutes",s1_p:"Vos travaux, votre zone, le type de clients que vous voulez.",
 s2_w:"Jours 1 à 3",s2_h:"Je prépare tout",s2_p:"Textes, visuels et formulaire de demande. Vous validez avant que rien ne parte.",
 s3_w:"Jours 3 à 14",s3_h:"Les demandes arrivent",s3_p:"Vous les recevez en direct et vous rappelez. J'ajuste les pubs au fur et à mesure.",
 s4_w:"Jour 14",s4_h:"On fait le bilan",s4_p:"Chiffres sur la table. Vous décidez de continuer ou d'arrêter.",
 m1_k:"Budget pub :",m1_v:"150 à 200 € pour 14 jours, payés directement à Facebook",m2_k:"Mon travail :",m2_v:"gratuit pendant l'essai",
-who_eye:"Pour qui",who_h:"Les métiers où un seul chantier en plus change le mois.",
-trades:["Rénovation","Construction","Électricité","Plomberie","Chauffage","Toiture","Peinture","Carrelage","Menuiserie","Châssis","Jardins","Déménagement"],
-lang_eye:"Langues",lang_h:"On se parle dans votre langue.",
-faq_h:"Questions fréquentes",
+who_eye:"Pour qui",who_h:"Les métiers où un seul chantier en plus change le mois.",lang_eye:"Langues",lang_h:"On se parle dans votre langue.",
+w_eye:"Pourquoi moi",w_h:"Petit, rapide, transparent.",w1h:"Vous parlez directement avec moi",w1p:"Pas de standard, pas de commercial. Je réponds en général le jour même.",w2h:"Votre compte pub reste à vous",w2p:"Vous payez Facebook directement et vous voyez chaque euro dépensé.",w3h:"Rien ne part sans votre accord",w3p:"Textes, visuels, formulaire : vous validez tout avant la mise en ligne.",
+f_h:"Questions fréquentes",
 q1:"Combien ça coûte après l'essai ?",a1:"Un forfait mensuel fixe, plus votre budget pub qui va directement à Facebook. On fixe le montant ensemble au bilan du jour 14, en fonction de ce que l'essai a rapporté.",
-q2:"Je dois avoir un site web ?",a2:"Non. Les clients remplissent un formulaire directement dans Facebook ou Instagram. Une page Facebook suffit.",
+q2:"Je dois avoir un site web ?",a2:"Non. Les clients remplissent un formulaire directement dans Facebook ou Instagram. Une page Facebook suffit. Si vous voulez quand même un site, je peux le faire.",
 q3:"Qui rappelle les clients ?",a3:"Vous, parce que c'est vous qui connaissez le métier. Je m'assure que chaque demande vous arrive en quelques secondes avec toutes les infos.",
 q4:"Je garde l'accès à mes pubs ?",a4:"Oui. Les pubs tournent sur votre propre compte publicitaire, que vous gardez toujours, même si on arrête.",
-c_h:"Parlons 10 minutes.",c_p:"Le plus simple : un message WhatsApp. Je réponds en général le jour même.",c_wa:"Ouvrir WhatsApp",c_mail:"Envoyer un e-mail",c_fb:"Suivez-nous sur Facebook :",
-foot:"Publicités pour artisans et entreprises du bâtiment à Bruxelles"},
+q5:"Vous travaillez seulement à Bruxelles ?",a5:"Je suis à Bruxelles et je travaille surtout avec des entreprises de la région. Tout peut se faire à distance, en français, néerlandais, anglais, roumain ou espagnol.",
+z_h:"Parlons 10 minutes.",z_p:"Le plus simple : un message WhatsApp. Je réponds en général le jour même.",z_wa:"Ouvrir WhatsApp",z_mail:"Envoyer un e-mail",
+ft:"Publicités Facebook et Instagram pour artisans et entreprises du bâtiment à Bruxelles.",ft1:"Pages",ft3:"popagency.be"},
 
-nl:{nav_cta:"WhatsApp",d_ai:"Foto's gemaakt met AI voor dit voorbeeld",d_eye:"Voorbeeldproject",d_h:"Dit is precies wat u krijgt.",d_p:"Om het concrete werk te tonen, maakte ik een volledige campagne voor een verzonnen renovatiebedrijf in Anderlecht. Zelfde formaat, zelfde kwaliteit als voor een echte klant.",d_tag:"Fictief voorbeeld",d_flag:"<b>Démo Rénovation bestaat niet.</b> Het is een verzonnen bedrijf voor dit voorbeeld. Het is geen klant en er staan hier geen echte resultaten. Voor uw bedrijf gebruiken we uw foto's en uw echte werven.",d1_k:"De advertentie",d1_s:"Facebook en Instagram, gericht op uw gemeente",d_biz:"Démo Rénovation",d_spons:"Gesponsord · Voorbeeld",d_ad:"Uw badkamer als nieuw, zonder verrassingen. 🛁<br>Anderlecht, Vorst, Sint-Gillis en omgeving. Gratis offerte ter plaatse, vaste prijs vóór de werken starten.",d_before:"VOOR",d_after:"NA",d_ad_h:"Gratis offerte binnen 48 u",d_ad_btn:"Offerte vragen",d2_k:"Het formulier",d2_s:"De klant beantwoordt 4 vragen zonder Facebook te verlaten",d_f_h:"Uw badkamerproject",d_f_q1:"Soort werk",d_f_o1:"Volledige renovatie",d_f_o2:"Enkel douche",d_f_o3:"Tegelwerk",d_f_q2:"Uw gemeente",d_f_q3:"Wanneer?",d_f_w1:"Dringend",d_f_w2:"Binnen 1 maand",d_f_w3:"Later",d_f_q4:"Telefoon",d_f_send:"Aanvraag versturen",d3_k:"De aanvraag en het overzicht",d3_s:"Binnen enkele seconden op uw WhatsApp",d_wa:"<b>Nieuwe aanvraag 🔔</b><br>Volledige badkamerrenovatie<br>1070 Anderlecht · binnen 1 maand<br>Tel.: +32 4xx xx xx xx<br>👉 Bel binnen 5 minuten terug.",d_r_h:"Overzicht dag 14",d_r1:"Uitgegeven budget",d_r2:"Aanvragen ontvangen",d_r3:"Kost per aanvraag",d_r4:"Getekende offertes (volgens u)",d_r_note:"De vakjes zijn bewust leeg: uw echte cijfers vullen ze in, na de test.",
-eyebrow:"Brussel · Vakmensen en bouw",
-h1:"Meer offerteaanvragen, elke week.",
-lead:"Ik maak en beheer uw Facebook- en Instagram-advertenties, zodat klanten uit uw regio een offerte bij u aanvragen. Elke aanvraag komt meteen bij u binnen, zodat u kunt terugbellen vóór de concurrentie.",
+nl:{n1:"Diensten",n2:"Voorbeeld",n3:"Gratis test",n4:"FAQ",n5:"Contact",
+h_eye:"Brussel · Vakmensen en bouw",h1:"Meer offerteaanvragen, <em>elke week.</em>",
+h_lead:"Ik maak en beheer uw Facebook- en Instagram-advertenties, zodat klanten uit uw regio een offerte bij u aanvragen. Elke aanvraag komt meteen bij u binnen, zodat u kunt terugbellen vóór de concurrentie.",
 cta_wa:"Stuur mij een WhatsApp",cta_how:"Hoe werkt de test",
 trial_note:"<strong>Test van 14 dagen, zonder verplichting.</strong> U betaalt alleen de advertenties, rechtstreeks aan Facebook. Mijn werk is gratis tijdens de test.",
-lc_new:"Nieuwe aanvraag · 2 min geleden",lc_example:"Voorbeeld",lc_title:"Badkamer renoveren",lc_k1:"Gemeente",lc_k2:"Wanneer",lc_v2:"Binnen 1 maand",lc_k3:"Bron",lc_call:"Verstuurd naar uw WhatsApp. U belt terug.",
-what_eye:"Wat ik doe",what_h:"U doet de werf. Ik zorg voor de klanten.",
-f1_h:"Facebook- en Instagram-advertenties",f1_p:"Advertenties gericht op uw gemeente en uw werk, met foto's van uw echte werven. Ik schrijf ze, zet ze online en stuur ze bij.",
-f2_h:"Elke aanvraag, meteen",f2_p:"Naam, telefoon en soort werk komen direct op uw gsm. Een klant die binnen 5 minuten wordt teruggebeld, tekent veel vaker dan een klant die pas de dag erna hoort.",
-f3_h:"Een eenvoudig overzicht",f3_p:"Hoeveel u uitgaf, hoeveel aanvragen, wat elke aanvraag kostte. Duidelijk, zonder jargon.",
-trial_eye:"De test van 14 dagen",trial_h:"U oordeelt op resultaten, niet op beloftes.",trial_p:"Geen contract, geen verborgen kosten. Levert de test niets op, dan stoppen we.",
+s_eye:"Diensten",s_h:"U doet de werf. Ik zorg voor de klanten.",s_p:"Ga met de muis over een dienst om te zien hoe het werkt.",cap:"Hoe het werkt",
+c_h:"Test van 14 dagen, zonder verplichting.",c_p:"U betaalt alleen de advertenties, rechtstreeks aan Facebook. Mijn werk is gratis tijdens de test. Levert het niets op, dan stoppen we.",
+d_eye:"Voorbeeldproject",d_h:"Dit is precies wat u krijgt.",d_p:"Om het concrete werk te tonen, maakte ik een volledige campagne voor een verzonnen renovatiebedrijf in Anderlecht. Zelfde formaat, zelfde kwaliteit als voor een echte klant.",d_tag:"Fictief voorbeeld",d_flag:"<b>Démo Rénovation bestaat niet.</b> Het is een verzonnen bedrijf voor dit voorbeeld. Het is geen klant en er staan hier geen echte resultaten. Voor uw bedrijf gebruiken we uw foto's en uw echte werven.",d1_k:"De advertentie",d1_s:"Facebook en Instagram, gericht op uw gemeente",d_biz:"Démo Rénovation",d_spons:"Gesponsord · Voorbeeld",d_ad:"Uw badkamer als nieuw, zonder verrassingen. 🛁<br>Anderlecht, Vorst, Sint-Gillis en omgeving. Gratis offerte ter plaatse, vaste prijs vóór de werken starten.",d_before:"VOOR",d_after:"NA",d_ai:"Foto's gemaakt met AI voor dit voorbeeld",d_ad_h:"Gratis offerte binnen 48 u",d_ad_btn:"Offerte vragen",d2_k:"Het formulier",d2_s:"De klant beantwoordt 4 vragen zonder Facebook te verlaten",d_f_h:"Uw badkamerproject",d_f_q1:"Soort werk",d_f_o1:"Volledige renovatie",d_f_o2:"Enkel douche",d_f_o3:"Tegelwerk",d_f_q2:"Uw gemeente",d_f_q3:"Wanneer?",d_f_w1:"Dringend",d_f_w2:"Binnen 1 maand",d_f_w3:"Later",d_f_q4:"Telefoon",d_f_send:"Aanvraag versturen",d3_k:"De aanvraag en het overzicht",d3_s:"Binnen enkele seconden op uw WhatsApp",d_wa:"<b>Nieuwe aanvraag 🔔</b><br>Volledige badkamerrenovatie<br>1070 Anderlecht · binnen 1 maand<br>Tel.: +32 4xx xx xx xx<br>👉 Bel binnen 5 minuten terug.",d_r_h:"Overzicht dag 14",d_r1:"Uitgegeven budget",d_r2:"Aanvragen ontvangen",d_r3:"Kost per aanvraag",d_r4:"Getekende offertes (volgens u)",d_r_note:"De vakjes zijn bewust leeg: uw echte cijfers vullen ze in, na de test.",
+p_eye:"De test van 14 dagen",p_h:"U oordeelt op resultaten, niet op beloftes.",p_p:"Geen contract, geen verborgen kosten.",
 s1_w:"Dag 0",s1_h:"Een gesprek van 10 minuten",s1_p:"Uw werk, uw regio, het soort klanten dat u zoekt.",
 s2_w:"Dag 1 tot 3",s2_h:"Ik bereid alles voor",s2_p:"Teksten, beelden en aanvraagformulier. U keurt goed voordat er iets online gaat.",
 s3_w:"Dag 3 tot 14",s3_h:"De aanvragen komen binnen",s3_p:"U krijgt ze live en belt terug. Ik stuur de advertenties onderweg bij.",
 s4_w:"Dag 14",s4_h:"We maken de balans op",s4_p:"Cijfers op tafel. U beslist of we doorgaan of stoppen.",
 m1_k:"Advertentiebudget:",m1_v:"€150 tot €200 voor 14 dagen, rechtstreeks aan Facebook",m2_k:"Mijn werk:",m2_v:"gratis tijdens de test",
-who_eye:"Voor wie",who_h:"Vakken waar één extra opdracht de maand verandert.",
-trades:["Renovatie","Bouw","Elektriciteit","Loodgieterij","Verwarming","Daken","Schilderwerk","Tegelwerk","Schrijnwerk","Ramen","Tuinen","Verhuizingen"],
-lang_eye:"Talen",lang_h:"We spreken in uw taal.",
-faq_h:"Veelgestelde vragen",
+who_eye:"Voor wie",who_h:"Vakken waar één extra opdracht de maand verandert.",lang_eye:"Talen",lang_h:"We spreken in uw taal.",
+w_eye:"Waarom ik",w_h:"Klein, snel, open kaart.",w1h:"U spreekt rechtstreeks met mij",w1p:"Geen callcenter, geen verkoper. Meestal antwoord ik dezelfde dag.",w2h:"Uw advertentieaccount blijft van u",w2p:"U betaalt Facebook rechtstreeks en ziet elke uitgegeven euro.",w3h:"Niets gaat online zonder uw akkoord",w3p:"Teksten, beelden, formulier: u keurt alles goed vóór het live gaat.",
+f_h:"Veelgestelde vragen",
 q1:"Wat kost het na de test?",a1:"Een vast maandbedrag, plus uw advertentiebudget dat rechtstreeks naar Facebook gaat. We spreken het bedrag samen af op dag 14, op basis van wat de test opbracht.",
-q2:"Heb ik een website nodig?",a2:"Nee. Klanten vullen een formulier in, rechtstreeks in Facebook of Instagram. Een Facebookpagina volstaat.",
+q2:"Heb ik een website nodig?",a2:"Nee. Klanten vullen een formulier in, rechtstreeks in Facebook of Instagram. Een Facebookpagina volstaat. Wilt u toch een site, dan kan ik die maken.",
 q3:"Wie belt de klanten terug?",a3:"U, want u kent het vak. Ik zorg dat elke aanvraag binnen enkele seconden met alle info bij u is.",
 q4:"Houd ik toegang tot mijn advertenties?",a4:"Ja. De advertenties lopen op uw eigen advertentieaccount, dat altijd van u blijft, ook als we stoppen.",
-c_h:"Laten we 10 minuten praten.",c_p:"Het makkelijkst: een WhatsApp-bericht. Meestal antwoord ik dezelfde dag.",c_wa:"Open WhatsApp",c_mail:"Stuur een e-mail",c_fb:"Volg ons op Facebook:",
-foot:"Advertenties voor vakmensen en bouwbedrijven in Brussel"},
+q5:"Werkt u alleen in Brussel?",a5:"Ik zit in Brussel en werk vooral met bedrijven uit de regio. Alles kan op afstand, in het Frans, Nederlands, Engels, Roemeens of Spaans.",
+z_h:"Laten we 10 minuten praten.",z_p:"Het makkelijkst: een WhatsApp-bericht. Meestal antwoord ik dezelfde dag.",z_wa:"Open WhatsApp",z_mail:"Stuur een e-mail",
+ft:"Facebook- en Instagram-advertenties voor vakmensen en bouwbedrijven in Brussel.",ft1:"Pagina's",ft3:"popagency.be"},
 
-en:{nav_cta:"WhatsApp",d_ai:"AI-generated photos for this example",d_eye:"Example project",d_h:"This is exactly what you'd get.",d_p:"To show the actual work, I built a complete campaign for a made-up renovation company in Anderlecht. Same format, same quality as for a real client.",d_tag:"Fictional example",d_flag:"<b>Démo Rénovation doesn't exist.</b> It's a business invented for this example. It isn't a client and there are no real results here. For your business, we use your photos and your real jobs.",d1_k:"The ad",d1_s:"Facebook and Instagram, aimed at your area",d_biz:"Démo Rénovation",d_spons:"Sponsored · Example",d_ad:"Your bathroom redone like new, with no nasty surprises. 🛁<br>Anderlecht, Forest, Saint-Gilles and nearby. Free on-site quote, fixed price agreed before work starts.",d_before:"BEFORE",d_after:"AFTER",d_ad_h:"Free quote within 48 h",d_ad_btn:"Get a quote",d2_k:"The form",d2_s:"The customer answers 4 questions without leaving Facebook",d_f_h:"Your bathroom project",d_f_q1:"Type of work",d_f_o1:"Full renovation",d_f_o2:"Shower only",d_f_o3:"Tiling",d_f_q2:"Your area",d_f_q3:"When?",d_f_w1:"Urgent",d_f_w2:"Within 1 month",d_f_w3:"Later",d_f_q4:"Phone",d_f_send:"Send my request",d3_k:"The request and the report",d3_s:"On your WhatsApp within seconds",d_wa:"<b>New request 🔔</b><br>Full bathroom renovation<br>1070 Anderlecht · within 1 month<br>Phone: +32 4xx xx xx xx<br>👉 Call back within 5 minutes.",d_r_h:"Day-14 report",d_r1:"Budget spent",d_r2:"Requests received",d_r3:"Cost per request",d_r4:"Quotes signed (you tell me)",d_r_note:"The boxes are empty on purpose: your real numbers fill them in, after the trial.",
-eyebrow:"Brussels · Trades and construction",
-h1:"More quote requests, every week.",
-lead:"I run your Facebook and Instagram ads so that people in your area ask you for a quote. Every request reaches you straight away, so you can call back before your competitors do.",
+en:{n1:"Services",n2:"Example",n3:"Free trial",n4:"FAQ",n5:"Contact",
+h_eye:"Brussels · Trades and construction",h1:"More quote requests, <em>every week.</em>",
+h_lead:"I run your Facebook and Instagram ads so that people in your area ask you for a quote. Every request reaches you straight away, so you can call back before your competitors do.",
 cta_wa:"Message me on WhatsApp",cta_how:"How the trial works",
 trial_note:"<strong>14-day trial, no commitment.</strong> You only pay for the ads, straight to Facebook. My work is free during the trial.",
-lc_new:"New request · 2 min ago",lc_example:"Example",lc_title:"Bathroom renovation",lc_k1:"Area",lc_k2:"When",lc_v2:"Within 1 month",lc_k3:"Source",lc_call:"Sent to your WhatsApp. You call back.",
-what_eye:"What I do",what_h:"You do the job. I bring in the customers.",
-f1_h:"Facebook and Instagram ads",f1_p:"Ads aimed at your area and your kind of work, using photos of your real jobs. I write them, launch them and keep adjusting them.",
-f2_h:"Every request, right away",f2_p:"Name, phone and type of job land straight on your phone. A customer called back within 5 minutes signs far more often than one called the next day.",
-f3_h:"A simple report",f3_p:"What you spent, how many requests came in, what each one cost. Plain numbers, no jargon.",
-trial_eye:"The 14-day trial",trial_h:"Judge me on results, not promises.",trial_p:"No contract, no hidden fees. If the trial brings you nothing, we stop there.",
+s_eye:"Services",s_h:"You do the job. I bring in the customers.",s_p:"Hover over a service to see how it works.",cap:"How it works",
+c_h:"14-day trial, no commitment.",c_p:"You only pay for the ads, straight to Facebook. My work is free during the trial. If it brings you nothing, we stop there.",
+d_eye:"Example project",d_h:"This is exactly what you'd get.",d_p:"To show the actual work, I built a complete campaign for a made-up renovation company in Anderlecht. Same format, same quality as for a real client.",d_tag:"Fictional example",d_flag:"<b>Démo Rénovation doesn't exist.</b> It's a business invented for this example. It isn't a client and there are no real results here. For your business, we use your photos and your real jobs.",d1_k:"The ad",d1_s:"Facebook and Instagram, aimed at your area",d_biz:"Démo Rénovation",d_spons:"Sponsored · Example",d_ad:"Your bathroom redone like new, with no nasty surprises. 🛁<br>Anderlecht, Forest, Saint-Gilles and nearby. Free on-site quote, fixed price agreed before work starts.",d_before:"BEFORE",d_after:"AFTER",d_ai:"AI-generated photos for this example",d_ad_h:"Free quote within 48 h",d_ad_btn:"Get a quote",d2_k:"The form",d2_s:"The customer answers 4 questions without leaving Facebook",d_f_h:"Your bathroom project",d_f_q1:"Type of work",d_f_o1:"Full renovation",d_f_o2:"Shower only",d_f_o3:"Tiling",d_f_q2:"Your area",d_f_q3:"When?",d_f_w1:"Urgent",d_f_w2:"Within 1 month",d_f_w3:"Later",d_f_q4:"Phone",d_f_send:"Send my request",d3_k:"The request and the report",d3_s:"On your WhatsApp within seconds",d_wa:"<b>New request 🔔</b><br>Full bathroom renovation<br>1070 Anderlecht · within 1 month<br>Phone: +32 4xx xx xx xx<br>👉 Call back within 5 minutes.",d_r_h:"Day-14 report",d_r1:"Budget spent",d_r2:"Requests received",d_r3:"Cost per request",d_r4:"Quotes signed (you tell me)",d_r_note:"The boxes are empty on purpose: your real numbers fill them in, after the trial.",
+p_eye:"The 14-day trial",p_h:"Judge me on results, not promises.",p_p:"No contract, no hidden fees.",
 s1_w:"Day 0",s1_h:"A 10-minute call",s1_p:"Your work, your area, the customers you want.",
 s2_w:"Days 1 to 3",s2_h:"I set everything up",s2_p:"Copy, visuals and the request form. You approve before anything goes live.",
 s3_w:"Days 3 to 14",s3_h:"Requests come in",s3_p:"You get them live and call back. I tune the ads as we go.",
 s4_w:"Day 14",s4_h:"We review",s4_p:"Numbers on the table. You decide to continue or stop.",
 m1_k:"Ad budget:",m1_v:"€150 to €200 for 14 days, paid straight to Facebook",m2_k:"My work:",m2_v:"free during the trial",
-who_eye:"Who it's for",who_h:"Trades where one extra job makes the month.",
-trades:["Renovation","Construction","Electrical","Plumbing","Heating","Roofing","Painting","Tiling","Carpentry","Windows","Gardens","Removals"],
-lang_eye:"Languages",lang_h:"We talk in your language.",
-faq_h:"Common questions",
+who_eye:"Who it's for",who_h:"Trades where one extra job makes the month.",lang_eye:"Languages",lang_h:"We talk in your language.",
+w_eye:"Why me",w_h:"Small, fast, upfront.",w1h:"You talk to me directly",w1p:"No call center, no sales rep. I usually reply the same day.",w2h:"Your ad account stays yours",w2p:"You pay Facebook directly and see every euro spent.",w3h:"Nothing goes live without your OK",w3p:"Copy, visuals, form: you approve everything before it's published.",
+f_h:"Common questions",
 q1:"What does it cost after the trial?",a1:"A fixed monthly fee, plus your ad budget, which goes straight to Facebook. We agree the amount together at the day-14 review, based on what the trial brought in.",
-q2:"Do I need a website?",a2:"No. Customers fill in a form right inside Facebook or Instagram. A Facebook page is enough.",
+q2:"Do I need a website?",a2:"No. Customers fill in a form right inside Facebook or Instagram. A Facebook page is enough. If you'd like a site anyway, I can build one.",
 q3:"Who calls the customers back?",a3:"You do, because you know the work. I make sure every request reaches you within seconds, with all the details.",
 q4:"Do I keep access to my ads?",a4:"Yes. The ads run on your own ad account, which always stays yours, even if we stop.",
-c_h:"Let's talk for 10 minutes.",c_p:"Easiest is a WhatsApp message. I usually reply the same day.",c_wa:"Open WhatsApp",c_mail:"Send an email",c_fb:"Follow us on Facebook:",
-foot:"Ads for trades and construction businesses in Brussels"},
+q5:"Do you only work in Brussels?",a5:"I'm based in Brussels and mostly work with businesses in the region. Everything can be done remotely, in French, Dutch, English, Romanian or Spanish.",
+z_h:"Let's talk for 10 minutes.",z_p:"Easiest is a WhatsApp message. I usually reply the same day.",z_wa:"Open WhatsApp",z_mail:"Send an email",
+ft:"Facebook and Instagram ads for trades and construction businesses in Brussels.",ft1:"Pages",ft3:"popagency.be"},
 
-ro:{nav_cta:"WhatsApp",d_ai:"Poze generate cu AI pentru exemplu",d_eye:"Proiect exemplu",d_h:"Exact asta primiți.",d_p:"Ca să vedeți munca concretă, am făcut o campanie completă pentru o firmă de renovări inventată din Anderlecht. Același format, aceeași calitate ca pentru un client real.",d_tag:"Exemplu fictiv",d_flag:"<b>Démo Rénovation nu există.</b> Este o firmă inventată pentru acest exemplu. Nu e un client și aici nu sunt rezultate reale. Pentru firma dumneavoastră folosim pozele și lucrările dumneavoastră reale.",d1_k:"Reclama",d1_s:"Facebook și Instagram, pentru comuna dumneavoastră",d_biz:"Démo Rénovation",d_spons:"Sponsorizat · Exemplu",d_ad:"Baia dumneavoastră renovată ca nouă, fără surprize. 🛁<br>Anderlecht, Forest, Saint-Gilles și împrejurimi. Ofertă gratuită la fața locului, preț fix stabilit înainte de începerea lucrării.",d_before:"ÎNAINTE",d_after:"DUPĂ",d_ad_h:"Ofertă gratuită în 48 h",d_ad_btn:"Cere ofertă",d2_k:"Formularul",d2_s:"Clientul răspunde la 4 întrebări fără să iasă din Facebook",d_f_h:"Proiectul dumneavoastră de baie",d_f_q1:"Tipul lucrării",d_f_o1:"Renovare completă",d_f_o2:"Doar duș",d_f_o3:"Faianță",d_f_q2:"Comuna",d_f_q3:"Când?",d_f_w1:"Urgent",d_f_w2:"În 1 lună",d_f_w3:"Mai târziu",d_f_q4:"Telefon",d_f_send:"Trimite cererea",d3_k:"Cererea și raportul",d3_s:"Pe WhatsApp-ul dumneavoastră în câteva secunde",d_wa:"<b>Cerere nouă 🔔</b><br>Renovare completă baie<br>1070 Anderlecht · în 1 lună<br>Tel.: +32 4xx xx xx xx<br>👉 Sunați în 5 minute.",d_r_h:"Bilanțul din ziua 14",d_r1:"Buget cheltuit",d_r2:"Cereri primite",d_r3:"Cost pe cerere",d_r4:"Oferte semnate (îmi spuneți dvs.)",d_r_note:"Căsuțele sunt goale intenționat: le completează cifrele dumneavoastră reale, după probă.",
-eyebrow:"Bruxelles · Meseriași și construcții",
-h1:"Mai multe cereri de ofertă, în fiecare săptămână.",
-lead:"Fac și administrez reclamele dumneavoastră pe Facebook și Instagram, ca oamenii din zona dumneavoastră să vă ceară ofertă. Fiecare cerere vă ajunge imediat, ca să puteți suna înaintea concurenței.",
+ro:{n1:"Servicii",n2:"Exemplu",n3:"Probă gratuită",n4:"Întrebări",n5:"Contact",
+h_eye:"Bruxelles · Meseriași și construcții",h1:"Mai multe cereri de ofertă, <em>în fiecare săptămână.</em>",
+h_lead:"Fac și administrez reclamele dumneavoastră pe Facebook și Instagram, ca oamenii din zona dumneavoastră să vă ceară ofertă. Fiecare cerere vă ajunge imediat, ca să puteți suna înaintea concurenței.",
 cta_wa:"Scrieți-mi pe WhatsApp",cta_how:"Cum funcționează proba",
 trial_note:"<strong>Probă de 14 zile, fără obligații.</strong> Plătiți doar reclama, direct la Facebook. Munca mea e gratuită în perioada de probă.",
-lc_new:"Cerere nouă · acum 2 min",lc_example:"Exemplu",lc_title:"Renovare baie",lc_k1:"Comuna",lc_k2:"Când",lc_v2:"În 1 lună",lc_k3:"Sursa",lc_call:"Trimisă pe WhatsApp-ul dvs. Dvs. sunați înapoi.",
-what_eye:"Ce fac",what_h:"Dumneavoastră faceți lucrarea. Eu aduc clienții.",
-f1_h:"Reclame pe Facebook și Instagram",f1_p:"Reclame pentru comuna și meseria dumneavoastră, cu poze de pe șantierele dumneavoastră reale. Le scriu, le lansez și le ajustez.",
-f2_h:"Fiecare cerere, imediat",f2_p:"Numele, telefonul și tipul lucrării ajung direct pe telefon. Un client sunat în 5 minute semnează mult mai des decât unul sunat a doua zi.",
-f3_h:"Un raport simplu",f3_p:"Cât ați cheltuit, câte cereri au venit, cât a costat fiecare. Cifre clare, fără jargon.",
-trial_eye:"Proba de 14 zile",trial_h:"Judecați după rezultate, nu după promisiuni.",trial_p:"Fără contract, fără costuri ascunse. Dacă proba nu aduce nimic, ne oprim acolo.",
+s_eye:"Servicii",s_h:"Dumneavoastră faceți lucrarea. Eu aduc clienții.",s_p:"Treceți cu mouse-ul peste un serviciu ca să vedeți cum funcționează.",cap:"Cum funcționează",
+c_h:"Probă de 14 zile, fără obligații.",c_p:"Plătiți doar reclama, direct la Facebook. Munca mea e gratuită în perioada de probă. Dacă nu aduce nimic, ne oprim acolo.",
+d_eye:"Proiect exemplu",d_h:"Exact asta primiți.",d_p:"Ca să vedeți munca concretă, am făcut o campanie completă pentru o firmă de renovări inventată din Anderlecht. Același format, aceeași calitate ca pentru un client real.",d_tag:"Exemplu fictiv",d_flag:"<b>Démo Rénovation nu există.</b> Este o firmă inventată pentru acest exemplu. Nu e un client și aici nu sunt rezultate reale. Pentru firma dumneavoastră folosim pozele și lucrările dumneavoastră reale.",d1_k:"Reclama",d1_s:"Facebook și Instagram, pentru comuna dumneavoastră",d_biz:"Démo Rénovation",d_spons:"Sponsorizat · Exemplu",d_ad:"Baia dumneavoastră renovată ca nouă, fără surprize. 🛁<br>Anderlecht, Forest, Saint-Gilles și împrejurimi. Ofertă gratuită la fața locului, preț fix stabilit înainte de începerea lucrării.",d_before:"ÎNAINTE",d_after:"DUPĂ",d_ai:"Poze generate cu AI pentru exemplu",d_ad_h:"Ofertă gratuită în 48 h",d_ad_btn:"Cere ofertă",d2_k:"Formularul",d2_s:"Clientul răspunde la 4 întrebări fără să iasă din Facebook",d_f_h:"Proiectul dumneavoastră de baie",d_f_q1:"Tipul lucrării",d_f_o1:"Renovare completă",d_f_o2:"Doar duș",d_f_o3:"Faianță",d_f_q2:"Comuna",d_f_q3:"Când?",d_f_w1:"Urgent",d_f_w2:"În 1 lună",d_f_w3:"Mai târziu",d_f_q4:"Telefon",d_f_send:"Trimite cererea",d3_k:"Cererea și raportul",d3_s:"Pe WhatsApp-ul dumneavoastră în câteva secunde",d_wa:"<b>Cerere nouă 🔔</b><br>Renovare completă baie<br>1070 Anderlecht · în 1 lună<br>Tel.: +32 4xx xx xx xx<br>👉 Sunați în 5 minute.",d_r_h:"Bilanțul din ziua 14",d_r1:"Buget cheltuit",d_r2:"Cereri primite",d_r3:"Cost pe cerere",d_r4:"Oferte semnate (îmi spuneți dvs.)",d_r_note:"Căsuțele sunt goale intenționat: le completează cifrele dumneavoastră reale, după probă.",
+p_eye:"Proba de 14 zile",p_h:"Judecați după rezultate, nu după promisiuni.",p_p:"Fără contract, fără costuri ascunse.",
 s1_w:"Ziua 0",s1_h:"Un apel de 10 minute",s1_p:"Lucrările, zona și clienții pe care îi căutați.",
 s2_w:"Zilele 1–3",s2_h:"Pregătesc totul",s2_p:"Texte, imagini și formularul de cerere. Aprobați înainte să pornească ceva.",
 s3_w:"Zilele 3–14",s3_h:"Vin cererile",s3_p:"Le primiți pe loc și sunați înapoi. Eu ajustez reclamele pe parcurs.",
 s4_w:"Ziua 14",s4_h:"Facem bilanțul",s4_p:"Cifrele pe masă. Decideți dacă continuăm sau ne oprim.",
 m1_k:"Buget reclamă:",m1_v:"150–200 € pentru 14 zile, plătiți direct la Facebook",m2_k:"Munca mea:",m2_v:"gratuită în perioada de probă",
-who_eye:"Pentru cine",who_h:"Meserii unde o singură lucrare în plus schimbă luna.",
-trades:["Renovări","Construcții","Electricitate","Instalații sanitare","Încălzire","Acoperișuri","Zugrăveli","Faianță și gresie","Tâmplărie","Ferestre","Grădini","Mutări"],
-lang_eye:"Limbi",lang_h:"Vorbim în limba dumneavoastră.",
-faq_h:"Întrebări frecvente",
+who_eye:"Pentru cine",who_h:"Meserii unde o singură lucrare în plus schimbă luna.",lang_eye:"Limbi",lang_h:"Vorbim în limba dumneavoastră.",
+w_eye:"De ce eu",w_h:"Mic, rapid, cu cărțile pe față.",w1h:"Vorbiți direct cu mine",w1p:"Fără call center, fără agent de vânzări. De obicei răspund în aceeași zi.",w2h:"Contul de reclame rămâne al dvs.",w2p:"Plătiți direct la Facebook și vedeți fiecare euro cheltuit.",w3h:"Nimic nu pornește fără acordul dvs.",w3p:"Texte, imagini, formular: aprobați totul înainte să apară online.",
+f_h:"Întrebări frecvente",
 q1:"Cât costă după probă?",a1:"Un abonament lunar fix, plus bugetul de reclamă care merge direct la Facebook. Stabilim suma împreună la bilanțul din ziua 14, în funcție de ce a adus proba.",
-q2:"Am nevoie de un site?",a2:"Nu. Clienții completează un formular direct în Facebook sau Instagram. O pagină de Facebook e de ajuns.",
+q2:"Am nevoie de un site?",a2:"Nu. Clienții completează un formular direct în Facebook sau Instagram. O pagină de Facebook e de ajuns. Dacă vreți totuși un site, vi-l pot face.",
 q3:"Cine sună clienții?",a3:"Dumneavoastră, pentru că știți meseria. Eu mă asigur că fiecare cerere vă ajunge în câteva secunde, cu toate detaliile.",
 q4:"Păstrez accesul la reclame?",a4:"Da. Reclamele rulează pe contul dumneavoastră de reclame, care rămâne mereu al dumneavoastră, chiar dacă ne oprim.",
-c_h:"Hai să vorbim 10 minute.",c_p:"Cel mai simplu: un mesaj pe WhatsApp. De obicei răspund în aceeași zi.",c_wa:"Deschide WhatsApp",c_mail:"Trimite un e-mail",c_fb:"Urmăriți-ne pe Facebook:",
-foot:"Reclame pentru meseriași și firme de construcții din Bruxelles"}
+q5:"Lucrați doar în Bruxelles?",a5:"Sunt în Bruxelles și lucrez mai ales cu firme din regiune. Totul se poate face la distanță, în franceză, olandeză, engleză, română sau spaniolă.",
+z_h:"Hai să vorbim 10 minute.",z_p:"Cel mai simplu: un mesaj pe WhatsApp. De obicei răspund în aceeași zi.",z_wa:"Deschide WhatsApp",z_mail:"Trimite un e-mail",
+ft:"Reclame pe Facebook și Instagram pentru meseriași și firme de construcții din Bruxelles.",ft1:"Pagini",ft3:"popagency.be"}
 };
-function setLang(l){
-  const d=T[l]||T.fr;
-  document.documentElement.lang=l;
-  document.querySelectorAll("[data-t]").forEach(el=>{const v=d[el.dataset.t]; if(v!=null) el.innerHTML=v;});
-  const ul=document.querySelector('[data-list="trades"]'); ul.innerHTML=""; d.trades.forEach(t=>{const li=document.createElement("li"); li.textContent=t; ul.appendChild(li);});
-  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
-  try{localStorage.setItem("pop-lang",l)}catch(e){}
+let LANG='fr';
+try{const s=localStorage.getItem('pop-lang');if(s&&T[s])LANG=s;else{const n=(navigator.language||'').slice(0,2);if(T[n])LANG=n}}catch(e){}
+
+/* ---------- services list ---------- */
+const list=document.getElementById('svcList');
+SERVICES.fr.forEach((s,i)=>{
+  const li=document.createElement('li');li.className='svc-item'+(i===0?' on':'');li.tabIndex=0;
+  li.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><h3></h3><span class="arr">→</span><p></p><div class="more"><div class="chips"></div></div>`;
+  li.addEventListener('mouseenter',()=>setSvc(i));li.addEventListener('click',()=>setSvc(i));li.addEventListener('focus',()=>setSvc(i));
+  list.appendChild(li);
+});
+function fillSvcText(){
+  list.querySelectorAll('.svc-item').forEach((li,i)=>{const d=SERVICES[LANG][i];li.querySelector('h3').textContent=d[0];li.querySelector('p').textContent=d[1];li.querySelector('.chips').innerHTML=d[2].map(x=>`<span>${x}</span>`).join('')});
 }
-document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-let start="fr";
-try{const s=localStorage.getItem("pop-lang"); if(s&&T[s]) start=s; else {const n=(navigator.language||"").slice(0,2); if(T[n]) start=n;}}catch(e){}
-setLang(start);
+const POS=[[18,62],[40,32],[62,66],[82,36]];
+let cur=-1;
+function drawFlow(i){
+  const d=SERVICES[LANG][i];const f=document.getElementById('flow');
+  const path='M'+POS.map(p=>p[0]+' '+p[1]).join(' L');
+  f.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="gl"><stop stop-color="#ff2e3e"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs><path d="${path}" vector-effect="non-scaling-stroke"/></svg>`+
+   d[2].map((t,k)=>`<div class="node" style="left:${POS[k][0]}%;top:${POS[k][1]}%;transition-delay:${k*70}ms"><b></b>${t}</div>`).join('');
+  document.getElementById('capN').textContent=String(i+1).padStart(2,'0');
+  document.getElementById('capT').textContent=d[0];
+  document.getElementById('incl').innerHTML=d[3].map(x=>`<div>${x}</div>`).join('');
+}
+function setSvc(i,force){
+  if(i===cur&&!force)return;cur=i;
+  list.querySelectorAll('.svc-item').forEach((li,k)=>li.classList.toggle('on',k===i));
+  const f=document.getElementById('flow');f.classList.add('swap');
+  setTimeout(()=>{drawFlow(i);requestAnimationFrame(()=>f.classList.remove('swap'))},force?0:220);
+  if(window.netPanel)netPanel.kick();
+}
+
+/* ---------- language ---------- */
+function setLang(l){
+  LANG=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(v!=null)el.innerHTML=v});
+  document.getElementById('trades').innerHTML=TRADES[l].map(t=>`<li>${t}</li>`).join('');
+  document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l)});
+  fillSvcText();setSvc(cur<0?0:cur,true);
+  try{localStorage.setItem('pop-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+setLang(LANG);
+
+/* ---------- header / nav ---------- */
+const hdr=document.getElementById('hdr'),burger=document.getElementById('burger');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>30),{passive:true});
+burger.onclick=()=>{const o=hdr.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+const secs=['services','exemple','essai','faq','contact'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});document.querySelectorAll('#links a').forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.hero')?i*90:0)+'ms';io.observe(el)});
+setTimeout(()=>document.querySelectorAll('.hero .rv').forEach(el=>el.classList.add('in')),50);
+
+/* ---------- 3D tilt ---------- */
+function tilt(el,max){
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.transform=`rotateY(${(x-.5)*max}deg) rotateX(${(.5-y)*max}deg)`;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%')});
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+}
+document.querySelectorAll('.step').forEach(s=>tilt(s,14));
+document.querySelectorAll('.mock').forEach(s=>tilt(s,8));
+const panel=document.getElementById('panel');panel.parentElement.style.perspective='1200px';tilt(panel,7);
+
+/* ---------- 3D point network (2D canvas, projected) ---------- */
+function Network(canvas,opts){
+  const ctx=canvas.getContext('2d');let W,H,dpr;const N=opts.count;const pts=[];let rot=0,boost=0,mx=0,my=0;
+  for(let i=0;i<N;i++){pts.push({x:(Math.random()-.5)*2,y:(Math.random()-.5)*1.4,z:(Math.random()-.5)*2})}
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  canvas.parentElement.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+  let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(canvas);
+  function frame(){
+    requestAnimationFrame(frame);if(!vis||!W)return;
+    rot+=0.0016+boost*0.02;boost*=0.95;
+    ctx.clearRect(0,0,W,H);
+    const cs=Math.cos(rot+mx*.6),sn=Math.sin(rot+mx*.6),ct=Math.cos(my*.4),st=Math.sin(my*.4);
+    const P=pts.map(p=>{let x=p.x*cs-p.z*sn,z=p.x*sn+p.z*cs;let y=p.y*ct-z*st;z=p.y*st+z*ct;const s=opts.fov/(opts.fov+z+2.2);return{x:W/2+x*s*W*opts.spread,y:H/2+y*s*H*opts.spread*1.1,s,z}});
+    const lim=opts.link*W;
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j];const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d<lim){const al=(1-d/lim)*.5*Math.min(a.s,b.s);ctx.strokeStyle=`rgba(255,60,72,${al})`;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+    P.forEach(p=>{const r=Math.max(.6,p.s*opts.dot);const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*4);g.addColorStop(0,`rgba(255,120,110,${.9*p.s})`);g.addColorStop(1,'rgba(255,46,62,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*4,0,7);ctx.fill()});
+  }
+  frame();
+  return{kick(){boost=1}};
+}
+window.netPanel=Network(document.getElementById('panelNet'),{count:80,fov:2.4,spread:.75,link:.12,dot:2.2});
+Network(document.getElementById('net'),{count:innerWidth<600?60:110,fov:2.6,spread:.5,link:.09,dot:2.6});
+
+/* ---------- hero: 3D neon growth bars (the Pop Agency logo) ---------- */
+(function(){
+  const cv=document.getElementById('hero3d');
+  if(!window.THREE)return;
+  let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,0,11);
+  const group=new THREE.Group();scene.add(group);
+  const c1=new THREE.Color(0xff1f33),c2=new THREE.Color(0xff8a5c);
+  const bars=[];
+  [[-1.75,1.8],[0,2.9],[1.75,4.2]].forEach(([x,h],k)=>{
+    const g=new THREE.BoxGeometry(1.25,h,1.25);g.translate(x,h/2-2.1,0);
+    const fill=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xff2e3e,transparent:true,opacity:.07,depthWrite:false}));
+    const eg=new THREE.EdgesGeometry(g);const pos=eg.attributes.position;const cols=[];
+    for(let i=0;i<pos.count;i++){const t=(pos.getY(i)+2.1)/4.2;const c=c1.clone().lerp(c2,Math.min(1,Math.max(0,t)));cols.push(c.r,c.g,c.b)}
+    eg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+    const edges=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({vertexColors:true}));
+    const bar=new THREE.Group();bar.add(fill);bar.add(edges);
+    [1.02,1.05].forEach((s,j)=>{const gl=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:j?.12:.25,blending:THREE.AdditiveBlending}));gl.scale.setScalar(s);bar.add(gl)});
+    group.add(bar);bars.push({bar,fill,k});
+  });
+  // rising arrow over the bars
+  const ap=[new THREE.Vector3(-2.6,-.6,.9),new THREE.Vector3(-.9,.4,.9),new THREE.Vector3(.6,.0,.9),new THREE.Vector3(2.4,2.5,.9)];
+  const arrow=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ap),new THREE.LineBasicMaterial({color:0xffd0c4}));group.add(arrow);
+  const head=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(1.65,2.45,.9),new THREE.Vector3(2.4,2.5,.9),new THREE.Vector3(2.3,1.75,.9)]),new THREE.LineBasicMaterial({color:0xffd0c4}));group.add(head);
+  const pg=new THREE.BufferGeometry();const pp=[];for(let i=0;i<500;i++){pp.push((Math.random()-.5)*26,(Math.random()-.5)*16,(Math.random()-.5)*14-3)}
+  pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
+  const dots=new THREE.Points(pg,new THREE.PointsMaterial({color:0xff4a55,size:.045,transparent:true,opacity:.6}));scene.add(dots);
+  const grid=new THREE.GridHelper(40,40,0x5a1018,0x2a0b10);grid.position.y=-3.6;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+  let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    const wide=w>960;group.position.set(wide?3.6:0,wide?-.2:2.15,0);group.scale.setScalar(wide?.6:Math.min(.38,w/980))}
+  size();addEventListener('resize',size);
+  let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0=performance.now();
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;const t=still?4:(performance.now()-t0)/1000;
+    tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+    bars.forEach(({bar,fill,k})=>{const g=Math.min(1,Math.max(0,(t-.2-k*.25)/1.1));const e=1-Math.pow(1-g,3);bar.scale.y=.02+e*.98;bar.position.y=-2.1*(1-bar.scale.y);fill.material.opacity=.05+Math.sin(t*1.6+k)*.03});
+    const a=Math.min(1,Math.max(0,(t-1.4)/.6));arrow.material.opacity=head.material.opacity=a;arrow.material.transparent=head.material.transparent=true;
+    group.rotation.y=-.55+Math.sin(t*.4)*.3+tx*.8;group.rotation.x=.12+Math.sin(t*.3)*.06+ty*.5;
+    dots.rotation.y=t*.02;grid.position.z=(t*.6)%1;
+    cam.position.y=-ty*.6+scrollY*-.002;cam.lookAt(0,0,0);
+    renderer.render(scene,cam)})();
+})();
 </script>
 </body>
 </html>
